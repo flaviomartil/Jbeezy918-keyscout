@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+vault.enc
+vault.salt
+license.json
+device_id
+*.bak*
+link_report.json
+catalog_state.json
+feed_cache/
+.env
