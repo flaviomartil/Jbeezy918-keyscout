@@ -40,7 +40,7 @@ def credential_store() -> str:
         return "macOS Keychain"
     if sys.platform == "win32":
         return "Windows Credential Manager"
-    return "system keyring"
+    return "system keyring (macOS Keychain / Windows Credential Manager)"
 
 
 def data_dir() -> Path:

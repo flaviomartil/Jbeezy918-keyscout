@@ -18,10 +18,30 @@ Built by **Joe Budds / SavvyTech** (first version October 2026).
 git clone https://github.com/Jbeezy918/keyscout.git
 cd keyscout
 python3 -m pip install -r requirements.txt
-python3 -m streamlit run keyvault_app.py      # opens http://127.0.0.1:8531
+python3 launcher.py                            # opens http://127.0.0.1:8531
 ```
 
-On first run you create a master password. It can't be recovered, so write it down.
+`launcher.py` works the same as `python3 -m streamlit run keyvault_app.py`, but also opens
+the browser for you. On first run you create a master password. It can't be recovered, so
+write it down.
+
+## Desktop app (macOS / Windows)
+
+The one-click builds are made with PyInstaller: double-click `KeyScout.app` on a Mac or
+`KeyScout.exe` on Windows, and KeyScout opens in your browser. No terminal or Python
+install is needed for the person using it.
+
+Build the installer for the computer you are on (PyInstaller cannot cross-compile):
+
+```bash
+python3 build.py
+```
+
+Output is `dist/KeyScout.app` on macOS, `dist/KeyScout.exe` on Windows, or a single
+`dist/KeyScout` binary on Linux. The packaged app keeps the encrypted vault in the normal
+per-user data folder (`~/Library/Application Support/KeyScout` on macOS,
+`%APPDATA%\KeyScout` on Windows), so updates never overwrite it. Release builds are also
+produced by `.github/workflows/desktop-build.yml`.
 
 ## Use a saved key from code
 
