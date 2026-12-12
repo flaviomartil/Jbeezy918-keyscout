@@ -810,3 +810,9 @@ with tab3:
     if cg.supported():
         st.markdown("**Clipboard:** after you save a key, KeyScout clears it from your clipboard 45 seconds later, "
                     "if it's still there. Anything you copied since is left alone.")
+    bridge, extension = APP_DIR / "browser_bridge.py", APP_DIR / "extension"
+    st.markdown("**Browser extension:** load the `extension` folder as an unpacked extension, then start the local "
+                "receiver. It binds to 127.0.0.1 only, and the extension offers to save a key you just created on a "
+                "provider's page. Paste the token from `--show-token` into the extension settings:")
+    st.code(f'{run} "{bridge}"\n{run} "{bridge}" --show-token', language=lang)
+    st.caption(f"Extension folder: `{extension}`. See its README for the one-time browser steps.")

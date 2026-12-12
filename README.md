@@ -23,6 +23,20 @@ python3 -m streamlit run keyvault_app.py      # opens http://127.0.0.1:8531
 
 On first run you create a master password. It can't be recovered, so write it down.
 
+## Save a key from your browser
+
+The `extension/` folder holds an unpacked browser extension. It offers to save a key you
+just created on a provider's page straight into the vault, and only ever talks to
+`http://127.0.0.1`. Start the local receiver first:
+
+```bash
+python3 browser_bridge.py                 # listens on 127.0.0.1:8532
+python3 browser_bridge.py --show-token    # paste this token into the extension settings
+```
+
+Then load `extension/` as an unpacked extension in your browser. See
+[extension/README.md](extension/README.md) for the steps.
+
 ## Use a saved key from code
 
 ```bash
@@ -49,6 +63,8 @@ key = resolve("openai-main")
 | `leak_scan.py` | Finds API keys sitting in files |
 | `env_import.py` | Moves a `.env` file into the vault |
 | `clipboard_washer.py`, `clipboard_guard.py` | Clear copied keys off the clipboard |
+| `browser_bridge.py` | Local 127.0.0.1 receiver for the browser extension |
+| `extension/` | Unpacked browser extension that offers to save a key you just created |
 | `pricing_relabel.py` | Optional: relabels pricing with a local Ollama model |
 
 ## Tests

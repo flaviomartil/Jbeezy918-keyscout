@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KeyScout extension settings</title>
+  <style>
+    body { max-width: 620px; margin: 40px auto; padding: 0 18px; font: 15px/1.5 -apple-system, Segoe UI, sans-serif;
+           color: #0f172a; background: #f8fafc; }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    p { color: #475569; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin: 18px 0; }
+    label { display: block; margin: 12px 0 4px; font-weight: 600; }
+    input { box-sizing: border-box; width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    button { margin-top: 14px; padding: 9px 14px; border: 0; border-radius: 8px;
+             background: #4f46e5; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; }
+    .status { margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: #f1f5f9; }
+    .status.bad { background: #fee2e2; color: #991b1b; }
+    .status.good { background: #dcfce7; color: #166534; }
+  </style>
+</head>
+<body>
+  <h1>KeyScout extension settings</h1>
+  <p>The extension only talks to <code>http://127.0.0.1</code>. Nothing is sent to the internet.</p>
+
+  <div class="card">
+    <label for="token">Pairing token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the token">
+    <p>In the KeyScout folder run <code>python3 browser_bridge.py --show-token</code> and paste the token here.</p>
+    <label for="port">Local port</label>
+    <input id="port" type="number" min="1" max="65535" value="8532">
+    <button id="save">Save settings</button>
+    <button id="test" style="background:#0f172a">Test connection</button>
+    <div id="status" class="status" hidden></div>
+  </div>
+
+  <div class="card">
+    <p>Start the receiver while you browse: <code>python3 browser_bridge.py</code>. The vault must be
+       unlocked for command-line tools (save the password when unlocking the app, or set
+       <code>KEYSCOUT_VAULT_PASSWORD</code>).</p>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

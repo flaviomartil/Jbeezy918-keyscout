@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "KeyScout",
+  "version": "1.0.0",
+  "description": "Offer to save a key you just created to your local KeyScout vault (127.0.0.1 only).",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Save a key to KeyScout",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
