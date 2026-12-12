@@ -50,6 +50,17 @@ CHECKS = {
     "telegram":    ("https://api.telegram.org/bot{key}/getMe", lambda k: {}),
     "xai":         ("https://api.x.ai/v1/models", lambda k: {"Authorization": f"Bearer {k}"}),
     "nvidia":      ("https://integrate.api.nvidia.com/v1/models", lambda k: {"Authorization": f"Bearer {k}"}),
+    "cerebras":    ("https://api.cerebras.ai/v1/models", lambda k: {"Authorization": f"Bearer {k}"}),
+    "fireworks":   ("https://api.fireworks.ai/inference/v1/models", lambda k: {"Authorization": f"Bearer {k}"}),
+    "gitlab":      ("https://gitlab.com/api/v4/user", lambda k: {"Authorization": f"Bearer {k}"}),
+    "digitalocean": ("https://api.digitalocean.com/v2/account", lambda k: {"Authorization": f"Bearer {k}"}),
+    "vercel":      ("https://api.vercel.com/v2/user", lambda k: {"Authorization": f"Bearer {k}"}),
+    "netlify":     ("https://api.netlify.com/api/v1/user", lambda k: {"Authorization": f"Bearer {k}"}),
+    "notion":      ("https://api.notion.com/v1/users/me",
+                    lambda k: {"Authorization": f"Bearer {k}", "Notion-Version": "2022-06-28"}),
+    "airtable":    ("https://api.airtable.com/v0/meta/whoami", lambda k: {"Authorization": f"Bearer {k}"}),
+    "npm":         ("https://registry.npmjs.org/-/whoami", lambda k: {"Authorization": f"Bearer {k}"}),
+    "supabase":    ("https://api.supabase.com/v1/projects", lambda k: {"Authorization": f"Bearer {k}"}),
 }
 
 
@@ -68,6 +79,10 @@ SERVICE_VENDOR = {
     "stripe": "stripe", "sendgrid": "sendgrid", "resend": "resend",
     "telegram bot": "telegram", "telegram bot api": "telegram",
     "xai": "xai", "grok": "xai", "nvidia": "nvidia", "nvidia nim": "nvidia",
+    "cerebras": "cerebras", "fireworks": "fireworks", "fireworks ai": "fireworks",
+    "gitlab": "gitlab", "digitalocean": "digitalocean", "digital ocean": "digitalocean",
+    "vercel": "vercel", "netlify": "netlify", "notion": "notion", "airtable": "airtable",
+    "npm": "npm", "supabase": "supabase",
 }
 
 # Vendor-specific key formats, most specific first. A bare "sk-" is NOT here: OpenAI,
@@ -82,6 +97,8 @@ PREFIXES = [
     ("pk_live_", "stripe publishable"), ("pk_test_", "stripe publishable"),
     ("SG.", "sendgrid"), ("re_", "resend"), ("AIza", "google"),
     ("xoxb-", "slack"), ("xoxp-", "slack"), ("AKIA", "aws"), ("ASIA", "aws"), ("nvapi-", "nvidia"), ("xai-", "xai"),
+    ("csk-", "cerebras"), ("glpat-", "gitlab"), ("dop_v1_", "digitalocean"),
+    ("ntn_", "notion"), ("npm_", "npm"), ("sbp_", "supabase"),
 ]
 # Prefix families that are compatible with a more specific vendor: every Gemini key is a
 # Google "AIza" key, but a Google Maps key is not a Gemini key.

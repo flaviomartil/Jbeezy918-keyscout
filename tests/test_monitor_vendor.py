@@ -31,6 +31,30 @@ def test_routes_to_the_issuing_vendor(service, key, want):
     assert km.route(entry(service, key))[0] == want
 
 
+@pytest.mark.parametrize("service,key,want", [
+    ("Cerebras", "csk-" + A40, "cerebras"),
+    ("Fireworks AI", "f" * 40, "fireworks"),        # no known prefix: exact service name decides
+    ("GitLab", "glpat-" + A40, "gitlab"),
+    ("DigitalOcean", "dop_v1_" + A40, "digitalocean"),
+    ("Vercel", "v" * 40, "vercel"),
+    ("Netlify", "n" * 40, "netlify"),
+    ("Notion", "ntn_" + A40, "notion"),
+    ("Airtable", "a" * 40, "airtable"),
+    ("npm", "npm_" + A40, "npm"),
+    ("Supabase", "sbp_" + A40, "supabase"),
+])
+def test_new_providers_route_to_their_vendor(service, key, want):
+    assert km.route(entry(service, key))[0] == want
+
+
+def test_new_providers_have_a_read_only_get_check():
+    for vendor in ("cerebras", "fireworks", "gitlab", "digitalocean", "vercel",
+                   "netlify", "notion", "airtable", "npm", "supabase"):
+        url, hdr = km.CHECKS[vendor]
+        assert url.startswith("https://") and "{key}" not in url
+        assert hdr("test-key")
+
+
 @pytest.mark.parametrize("service,key", [
     ("Azure OpenAI", "0123456789abcdef" * 2),   # Azure is not OpenAI
     ("claudecookie", "x" * 40),                  # substring "claude" no longer matches
