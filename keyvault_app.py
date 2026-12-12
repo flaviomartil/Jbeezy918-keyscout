@@ -216,6 +216,17 @@ def comparison_rows(picks: dict[str, list[dict]]) -> list[dict]:
              "Key link": i.get("link_type") or "-"} for t in ("free", "free-tier", "paid") for i in picks[t]]
 
 
+def compare_rows(items: list[dict]) -> list[dict]:
+    """Side-by-side rows for the Compare view: one row per free / free-tier service,
+    showing its free limit, paid starting price and key link so similar APIs can be
+    compared at a glance."""
+    return [{"Service": i["name"], "Pricing": i.get("pricing", "unknown"),
+             "Free includes": i.get("free_limit") or "-",
+             "Paid from": clean_price(i.get("starting_price")) or "-",
+             "Best for": i.get("best_for") or (i.get("description") or "")[:60],
+             "Key link": i.get("key_url") or "-"} for i in items]
+
+
 def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:30]
 
@@ -446,7 +457,7 @@ st.markdown("<style>div[data-testid='stTextInput']:has(input[aria-label='🔎 Se
             unsafe_allow_html=True)
 query = st.text_input("🔎 Search every API", placeholder="Type what you need: scraper, voice, llm, weather, sms, elevenlabs…",
                       key="top_search")
-tab1, tab2, tab5, tab4, tab3 = st.tabs(["Discover", "My Vault", "Scan & import", "Directory", "How to use"])
+tab1, tab2, tab5, tab4, tab3, tab6 = st.tabs(["Discover", "My Vault", "Scan & import", "Directory", "How to use", "Compare"])
 
 with tab1:
     catalog = load_catalog(catalog_mtime())
@@ -810,3 +821,22 @@ with tab3:
     if cg.supported():
         st.markdown("**Clipboard:** after you save a key, KeyScout clears it from your clipboard 45 seconds later, "
                     "if it's still there. Anything you copied since is left alone.")
+
+with tab6:
+    st.subheader("Compare free plans side by side")
+    st.caption("Every free / free-tier API in a category, with free limits and key links, "
+               "so you can pick fast without opening each one.")
+    cat_all = load_catalog(catalog_mtime())
+    cats = sorted({i.get("category", "other") for i in cat_all
+                   if i.get("pricing") in ("free", "free-tier")})
+    category = st.selectbox("Category", ["all"] + cats, key="compare_category")
+    items = [i for i in cat_all if i.get("pricing") in ("free", "free-tier")
+             and (category == "all" or i.get("category") == category)]
+    items.sort(key=lambda i: i.get("name", "").lower())
+    rows = compare_rows(items)
+    if rows:
+        st.dataframe(rows, hide_index=True, width="stretch")
+        st.caption(f"{len(rows)} free / free-tier services" +
+                   (f" in {category}" if category != "all" else ""))
+    else:
+        st.info("No free or free-tier services in this category.")
