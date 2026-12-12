@@ -44,6 +44,12 @@ PATTERNS = [
     ("Resend", re.compile(r"\bre_[A-Za-z0-9]{8,}_[A-Za-z0-9]{16,}\b")),
     ("SendGrid", re.compile(r"\bSG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}\b")),
     ("Twilio", re.compile(r"\bSK[0-9a-fA-F]{32}\b|\bAC[0-9a-fA-F]{32}\b")),
+    ("Mailgun", re.compile(r"\bkey-[A-Za-z0-9]{32}\b")),
+    ("Brevo (Sendinblue)", re.compile(r"\bxkeysib-[A-Za-z0-9]{20,}\b")),
+    ("Notion", re.compile(r"\bsecret_[A-Za-z0-9]{43}\b")),
+    ("DigitalOcean", re.compile(r"\bdop_v1_[A-Za-z0-9_-]{64}\b")),
+    ("Square", re.compile(r"\bsq0[A-Za-z0-9_-]{20,}\b")),
+    ("Linear", re.compile(r"\blin_api_[A-Za-z0-9]{20,}\b")),
 ]
 GENERIC = re.compile(
     r"""(?i)\b([A-Z0-9_.-]*(?:_KEY|_SECRET|_TOKEN|APIKEY|_PASSWORD))\b["']?\s*[:=]\s*["']?([A-Za-z0-9_\-+/=.]{20,})""")

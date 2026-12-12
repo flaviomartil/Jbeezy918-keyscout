@@ -30,6 +30,12 @@ FAKES = {
     "Hugging Face": lambda: "hf_" + rand(34),
     "SendGrid": lambda: "SG." + rand(22) + "." + rand(43),
     "Twilio": lambda: "SK" + rand(32, "0123456789abcdef"),
+    "Mailgun": lambda: "key-" + rand(32),
+    "Brevo (Sendinblue)": lambda: "xkeysib-" + rand(32),
+    "Notion": lambda: "secret_" + rand(43),
+    "DigitalOcean": lambda: "dop_v1_" + rand(64, string.ascii_letters + string.digits + "-_"),
+    "Square": lambda: "sq0at-" + rand(40),
+    "Linear": lambda: "lin_api_" + rand(24),
 }
 
 
